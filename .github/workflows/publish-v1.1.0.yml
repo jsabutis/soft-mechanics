@@ -1,0 +1,54 @@
+name: Publish Soft Mechanics 1.1.0
+
+# This release is staged as a draft so the old download stays live during review.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v1.1.0.yml']
+
+permissions:
+  contents: write
+
+concurrency: soft-mechanics-v1.1.0
+
+jobs:
+  publish:
+    if: github.repository == 'jsabutis/soft-mechanics'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ZIP_DIGEST: sha256:5e6f8dd0650a9ffdc350b69479edfaa2486e5e07103f190c6bc1accf02ac1c15
+      MANIFEST_BLOB: dcc422fc943591902eff10c85d5a8cc5cd8ec01e
+    steps:
+      - name: Verify the staged archive and publish it at the merged commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          tag=v1.1.0
+          manifest=$(gh api "$repo/contents/manifest.json?ref=$GITHUB_SHA" --jq .sha)
+          if [[ "$manifest" != "$MANIFEST_BLOB" ]]; then
+            echo "::error::The merged manifest differs from the one packaged in the ZIP."
+            exit 1
+          fi
+
+          # Only the exact draft and single upload reviewed in this PR may go live.
+          releases=$(gh api "$repo/releases?per_page=100")
+          id=$(jq -er --arg digest "$ZIP_DIGEST" '
+            [.[] | select(.name == "Soft Mechanics 1.1.0"
+              and .draft and (.prerelease | not)
+              and (.assets | length) == 1
+              and .assets[0].name == "Soft-Mechanics-300.zip"
+              and .assets[0].state == "uploaded"
+              and .assets[0].digest == $digest)]
+            | if length == 1 then .[0].id else error("Expected one verified 1.1.0 draft") end
+          ' <<< "$releases")
+
+          gh api "$repo/git/matching-refs/tags/$tag" |
+            jq -e --arg ref "refs/tags/$tag" 'all(.[]; .ref != $ref)' >/dev/null ||
+            { echo "::error::Cannot confirm that the release tag is unused."; exit 1; }
+
+          gh api --method PATCH "$repo/releases/$id" \
+            -f tag_name="$tag" -f target_commitish="$GITHUB_SHA" \
+            -F draft=false -f make_latest=true --jq .html_url
