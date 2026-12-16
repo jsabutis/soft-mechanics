@@ -4,6 +4,7 @@
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="samples/soft-mechanics.png">
+  <source type="image/webp" srcset="samples/soft-mechanics.webp">
   <img src="samples/soft-mechanics.gif" width="960" alt="Twelve Soft Mechanics icons in a looping animation, including a coffee mug, airplane, heart, headphones, flower, camera, die, piggy bank, rainbow, bookmark, smile and cake">
 </picture>
 
