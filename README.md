@@ -2,20 +2,11 @@
 
 300 animated 3D interface icons by Jon Sabutis, free for personal and commercial work.
 
-<p>
-<img src="samples/coffee.png" width="180" alt="Coffee mug icon">
-<img src="samples/heart.png" width="180" alt="Heart icon">
-<img src="samples/bookmark.png" width="180" alt="Bookmark icon">
-<img src="samples/smile.png" width="180" alt="Smile icon">
-<img src="samples/rainbow.png" width="180" alt="Rainbow icon">
-<img src="samples/cake.png" width="180" alt="Cake icon">
-<img src="samples/camera.png" width="180" alt="Camera icon">
-<img src="samples/dice.png" width="180" alt="Dice icon">
-<img src="samples/piggy-bank.png" width="180" alt="Piggy bank icon">
-<img src="samples/headphones.png" width="180" alt="Headphones icon">
-<img src="samples/flower.png" width="180" alt="Flower icon">
-<img src="samples/airplane.png" width="180" alt="Airplane icon">
-</p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="samples/soft-mechanics.png">
+  <source type="image/webp" srcset="samples/soft-mechanics.webp">
+  <img src="samples/soft-mechanics.gif" width="960" alt="Twelve Soft Mechanics icons in a looping animation, including a coffee mug, airplane, heart, headphones, flower, camera, die, piggy bank, rainbow, bookmark, smile and cake">
+</picture>
 
 ## Download
 
